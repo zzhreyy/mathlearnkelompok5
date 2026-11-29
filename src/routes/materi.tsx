@@ -1,6 +1,11 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PageHeader } from "@/components/common/PageHeader";
-import { PlaceholderSection } from "@/components/common/PlaceholderSection";
+import { PageNav } from "@/components/common/PageNav";
+import { MateriToc } from "@/components/materi/MateriToc";
+import { Pengantar } from "@/components/materi/sections/Pengantar";
+import { PengertianPermutasi, RumusPermutasi } from "@/components/materi/sections/Permutasi";
+import { PengertianKombinasi, RumusKombinasi } from "@/components/materi/sections/Kombinasi";
+import { Perbedaan } from "@/components/materi/sections/Perbedaan";
 
 const title = "Materi Pembelajaran";
 const description = "Pahami konsep Permutasi dan Kombinasi dengan bahasa yang sederhana.";
@@ -21,7 +26,18 @@ function Page() {
   return (
     <>
       <PageHeader eyebrow="MathLearn" title={title} description={description} />
-      <PlaceholderSection current="/materi" items={["Pengantar materi", "Pengertian Permutasi", "Pengertian Kombinasi", "Rumus dan penjelasan", "Perbedaan Permutasi dan Kombinasi"]} />
+      <div className="container-page grid gap-8 py-10 lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-12 lg:py-14">
+        <aside className="min-w-0"><MateriToc /></aside>
+        <article className="min-w-0">
+          <Pengantar />
+          <PengertianPermutasi />
+          <RumusPermutasi />
+          <PengertianKombinasi />
+          <RumusKombinasi />
+          <Perbedaan />
+          <PageNav current="/materi" />
+        </article>
+      </div>
     </>
   );
 }
