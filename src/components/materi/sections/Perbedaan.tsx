@@ -38,14 +38,6 @@ export function Perbedaan() {
           <p>2 perwakilan dari 4 peserta. Keduanya setara, jadi <M>C(4,2) = 12 / 2! = 6</M> cara.</p>
         </Callout>
       </div>
-      <h3 className="pt-2 font-display text-xl font-semibold">Kapan memakai yang mana?</h3>
-      <div className="rounded-lg border-2 border-dashed border-primary/40 bg-card p-5">
-        <p className="font-medium">Tanyakan: <em>“Jika urutan objek ditukar, apakah hasilnya menjadi berbeda?”</em></p>
-        <div className="mt-4 grid gap-3 sm:grid-cols-2">
-          <p className="rounded-md bg-primary p-4 text-primary-foreground"><strong>Ya, berbeda</strong> → gunakan <strong>Permutasi</strong></p>
-          <p className="rounded-md bg-accent p-4 text-accent-foreground"><strong>Tidak, sama saja</strong> → gunakan <strong>Kombinasi</strong></p>
-        </div>
-      </div>
     </MateriSection>
   );
 }
