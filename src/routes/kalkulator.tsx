@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PageHeader } from "@/components/common/PageHeader";
-import { PlaceholderSection } from "@/components/common/PlaceholderSection";
+import { PageNav } from "@/components/common/PageNav";
+import { KalkulatorContent } from "@/components/kalkulator/KalkulatorContent";
 
 const title = "Kalkulator Interaktif";
 const description = "Hitung Permutasi dan Kombinasi secara otomatis lengkap dengan langkahnya.";
@@ -23,7 +24,10 @@ function Page() {
   return (
     <>
       <PageHeader eyebrow="MathLearn" title={title} description={description} />
-      <PlaceholderSection current="/kalkulator" items={["Input nilai n dan r", "Pilihan Permutasi atau Kombinasi", "Perhitungan otomatis", "Langkah penyelesaian"]} />
+      <KalkulatorContent />
+      <div className="container-page pb-10">
+        <PageNav current="/kalkulator" />
+      </div>
     </>
   );
 }
