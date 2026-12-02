@@ -12,6 +12,8 @@ export const Route = createFileRoute("/kuis")({
       { name: "description", content: description },
       { property: "og:title", content: `${title} — MathLearn` },
       { property: "og:description", content: description },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: Page,
