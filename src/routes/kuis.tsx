@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PageHeader } from "@/components/common/PageHeader";
-import { PlaceholderSection } from "@/components/common/PlaceholderSection";
+import { PageNav } from "@/components/common/PageNav";
+import { KuisContent } from "@/components/kuis/KuisContent";
 
 const title = "Kuis Interaktif";
 const description = "Uji pemahamanmu dengan soal pilihan ganda dan skor otomatis.";
@@ -23,7 +24,10 @@ function Page() {
   return (
     <>
       <PageHeader eyebrow="MathLearn" title={title} description={description} />
-      <PlaceholderSection current="/kuis" items={["Soal pilihan ganda", "Penilaian otomatis", "Skor akhir", "Pembahasan jawaban"]} />
+      <KuisContent />
+      <div className="container-page pb-10">
+        <PageNav current="/kuis" />
+      </div>
     </>
   );
 }
