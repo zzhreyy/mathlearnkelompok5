@@ -1,5 +1,5 @@
-# Tahap 5 — Kalkulator Interaktif
-- [x] Tambahkan kalkulasi dan validasi BigInt tanpa mengubah perhitungan yang dipakai halaman Materi.
-- [x] Ganti placeholder halaman Kalkulator dengan pilihan, input, hasil, langkah, validasi, dan reset.
-- [x] Tambahkan tes matematika/validasi dan verifikasi alur kalkulator di pratinjau.
-- [x] Periksa diagnostik terbaru dan tandai seluruh tugas selesai.
+# Tahap 6 — Kuis Interaktif
+- [ ] Siapkan 10 soal Permutasi, 10 soal Kombinasi, dan 10 soal Campuran beserta opsi, kunci, serta pembahasan.
+- [ ] Bangun menu kategori, alur pengerjaan, progres, navigasi, dan penyimpanan jawaban lokal.
+- [ ] Tambahkan pengacakan, penilaian, halaman hasil, pembahasan, ulangi, dan kembali ke menu.
+- [ ] Uji konten, pengacakan, penilaian, interaksi, tampilan HP/laptop, dan diagnostik terbaru.

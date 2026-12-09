@@ -34,3 +34,4 @@ use the editor.
 - Fractions in learning content use the HTML/CSS `Frac`/`Formula` components in `src/components/materi/`, no math library; why: keeps bundle small and fonts consistent. Worked-example numbers are checked in `src/test/combinatorics.test.ts`.
 - Example-question content remains structured static data in `src/lib/contoh-soal.ts` and is rendered by components under `src/components/contoh-soal/`; why: preserves source wording separately from presentation.
 - Exact calculator arithmetic lives in a dedicated `BigInt` helper instead of changing the Number-based combinatorics helpers used by learning content; why: keeps existing page behavior intact while preserving calculator precision.
+- Quiz content and scoring/randomization logic live as structured static data and pure functions in `src/lib/kuis.ts`, with session UI under `src/components/kuis/`; why: keeps answer keys testable and the quiz self-contained without persistence.
