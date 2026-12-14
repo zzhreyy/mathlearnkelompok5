@@ -8,14 +8,15 @@ import { PengertianKombinasi, RumusKombinasi } from "@/components/materi/section
 import { Perbedaan } from "@/components/materi/sections/Perbedaan";
 
 const title = "Materi Pembelajaran";
-const description = "Pahami konsep Permutasi dan Kombinasi dengan bahasa yang sederhana.";
+const description =
+  "Pelajari pengertian, rumus, dan perbedaan Permutasi dan Kombinasi secara terstruktur.";
 
 export const Route = createFileRoute("/materi")({
   head: () => ({
     meta: [
-      { title: `${title} — MathLearn` },
+      { title: `${title} — Kombinatix` },
       { name: "description", content: description },
-      { property: "og:title", content: `${title} — MathLearn` },
+      { property: "og:title", content: `${title} — Kombinatix` },
       { property: "og:description", content: description },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
@@ -27,9 +28,11 @@ export const Route = createFileRoute("/materi")({
 function Page() {
   return (
     <>
-      <PageHeader eyebrow="MathLearn" title={title} description={description} />
+      <PageHeader eyebrow="Kombinatix" title={title} description={description} />
       <div className="container-page grid gap-8 py-10 lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-12 lg:py-14">
-        <aside className="min-w-0"><MateriToc /></aside>
+        <aside className="min-w-0">
+          <MateriToc />
+        </aside>
         <article className="min-w-0">
           <Pengantar />
           <PengertianPermutasi />

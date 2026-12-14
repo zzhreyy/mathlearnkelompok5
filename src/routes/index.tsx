@@ -5,8 +5,9 @@ import { HomeSummary } from "@/components/home/HomeSummary";
 import { HomeFeatures } from "@/components/home/HomeFeatures";
 import { HomeCta } from "@/components/home/HomeCta";
 
-const title = "MathLearn — Belajar Permutasi & Kombinasi";
-const description = "Belajar Permutasi dan Kombinasi lewat materi, contoh soal, kalkulator, kuis, dan video.";
+const title = "Kombinatix — Belajar Permutasi & Kombinasi";
+const description =
+  "Belajar Permutasi dan Kombinasi lewat materi terstruktur, contoh soal, kalkulator, kuis, dan video pembelajaran.";
 
 export const Route = createFileRoute("/")({
   head: () => ({

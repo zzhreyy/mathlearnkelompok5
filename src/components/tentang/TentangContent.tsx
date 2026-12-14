@@ -63,16 +63,16 @@ export function TentangContent() {
         >
           <div>
             <p className="font-mono text-xs uppercase tracking-widest text-primary">
-              Tentang MathLearn
+              Tentang Kombinatix
             </p>
             <h2
               id="mengenal-mathlearn"
               className="mt-2 font-display text-3xl font-semibold md:text-4xl"
             >
-              Mengenal MathLearn
+              Mengenal Kombinatix
             </h2>
             <p className="mt-4 max-w-2xl leading-relaxed text-muted-foreground">
-              MathLearn adalah media pembelajaran Matematika Diskrit yang dirancang untuk membantu
+              Kombinatix adalah media pembelajaran Matematika Diskrit yang dirancang untuk membantu
               mahasiswa memahami materi secara bertahap melalui penjelasan, contoh, perhitungan
               interaktif, kuis, dan video.
             </p>
@@ -92,7 +92,7 @@ export function TentangContent() {
         <section aria-labelledby="latar-belakang" className="border-t pt-12">
           <p className="font-mono text-xs uppercase tracking-widest text-primary">Latar Belakang</p>
           <h2 id="latar-belakang" className="mt-2 font-display text-3xl font-semibold">
-            Mengapa MathLearn Dibuat
+            Mengapa Kombinatix Dibuat
           </h2>
           <p className="mt-4 max-w-3xl leading-relaxed text-muted-foreground">
             Website ini dibuat sebagai sarana belajar yang terstruktur untuk mengenalkan konsep
@@ -106,7 +106,7 @@ export function TentangContent() {
           <Card className="rounded-md shadow-soft">
             <CardHeader>
               <h3 id="tujuan-mathlearn" className="font-display text-2xl font-semibold">
-                Tujuan MathLearn
+                Tujuan Kombinatix
               </h3>
             </CardHeader>
             <CardContent className="leading-relaxed text-muted-foreground">
@@ -158,7 +158,7 @@ export function TentangContent() {
             Fitur Pembelajaran
           </p>
           <h2 id="fitur-pembelajaran" className="mt-2 font-display text-3xl font-semibold">
-            Cara Belajar di MathLearn
+            Cara Belajar di Kombinatix
           </h2>
           <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {features.map((feature) => {
@@ -200,7 +200,7 @@ export function TentangContent() {
                 Tim Pengembang
               </p>
               <h2 id="tim-pengembang" className="mt-1 font-display text-3xl font-semibold">
-                Kelompok MathLearn
+                Kelompok Kombinatix
               </h2>
             </div>
           </div>

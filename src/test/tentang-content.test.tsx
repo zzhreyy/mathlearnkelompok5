@@ -2,13 +2,13 @@ import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { TentangContent } from "@/components/tentang/TentangContent";
 
-describe("halaman Tentang MathLearn", () => {
+describe("halaman Tentang Kombinatix", () => {
   it("menampilkan bagian hero, latar belakang, tujuan, dan materi", () => {
     render(<TentangContent />);
 
-    expect(screen.getByRole("heading", { name: "Mengenal MathLearn" })).toBeInTheDocument();
-    expect(screen.getByRole("heading", { name: "Mengapa MathLearn Dibuat" })).toBeInTheDocument();
-    expect(screen.getByRole("heading", { name: "Tujuan MathLearn" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Mengenal Kombinatix" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Mengapa Kombinatix Dibuat" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Tujuan Kombinatix" })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "Materi yang Tersedia" })).toBeInTheDocument();
     expect(screen.getAllByText(/Permutasi/).length).toBeGreaterThan(0);
     expect(screen.getAllByText(/Kombinasi/).length).toBeGreaterThan(0);

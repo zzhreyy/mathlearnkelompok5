@@ -77,19 +77,15 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   head: () => ({
-    // Replace these placeholders with the app's name and description when first building the app.
-    // Each content route, / included, must still set its own head(). Never add og:image or
-    // twitter:image here: every page without its own would inherit the root's preview image.
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "MathLearn — Belajar Permutasi & Kombinasi" },
-      { name: "description", content: "Website belajar Matematika Diskrit: Permutasi dan Kombinasi untuk mahasiswa." },
-      { name: "author", content: "Kelompok MathLearn" },
-      { property: "og:title", content: "MathLearn — Belajar Permutasi & Kombinasi" },
-      { property: "og:description", content: "Website belajar Matematika Diskrit: Permutasi dan Kombinasi untuk mahasiswa." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
+      { name: "author", content: "Kelompok Kombinatix" },
+      { name: "application-name", content: "Kombinatix" },
+      { property: "og:image", content: "/kombinatix-og.png" },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
+      { name: "twitter:image", content: "/kombinatix-og.png" },
     ],
     links: [
       {
@@ -98,8 +94,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" },
-      { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap",
+      },
+      { rel: "icon", href: "/kombinatix-favicon.ico", type: "image/x-icon" },
+      { rel: "icon", href: "/kombinatix-logo.jpeg", type: "image/jpeg" },
     ],
   }),
   shellComponent: RootShell,
