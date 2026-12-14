@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PageHeader } from "@/components/common/PageHeader";
-import { PlaceholderSection } from "@/components/common/PlaceholderSection";
+import { PageNav } from "@/components/common/PageNav";
+import { VideoContent } from "@/components/video/VideoContent";
 
 const title = "Video Pembelajaran";
 const description = "Video penjelasan dari kelompok dan referensi tambahan dari sumber eksternal.";
@@ -23,7 +24,10 @@ function Page() {
   return (
     <>
       <PageHeader eyebrow="MathLearn" title={title} description={description} />
-      <PlaceholderSection current="/video" items={["Video pembelajaran dari kelompok", "Link video tambahan dari sumber eksternal"]} />
+      <VideoContent />
+      <div className="container-page pb-10">
+        <PageNav current="/video" />
+      </div>
     </>
   );
 }
