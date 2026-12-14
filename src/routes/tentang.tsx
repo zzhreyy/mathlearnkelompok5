@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PageHeader } from "@/components/common/PageHeader";
-import { PlaceholderSection } from "@/components/common/PlaceholderSection";
+import { PageNav } from "@/components/common/PageNav";
+import { TentangContent } from "@/components/tentang/TentangContent";
 
 const title = "Tentang MathLearn";
 const description = "Kenali website ini, kelompok pembuatnya, dan referensi materi.";
@@ -23,7 +24,10 @@ function Page() {
   return (
     <>
       <PageHeader eyebrow="MathLearn" title={title} description={description} />
-      <PlaceholderSection current="/tentang" items={["Deskripsi website", "Informasi kelompok pembuat", "Referensi materi"]} />
+      <TentangContent />
+      <div className="container-page pb-10">
+        <PageNav current="/tentang" />
+      </div>
     </>
   );
 }
