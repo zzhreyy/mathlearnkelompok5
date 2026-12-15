@@ -1,18 +1,26 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { VideoContent } from "@/components/video/VideoContent";
-import { referenceVideos } from "@/lib/video";
+import { groupVideos, referenceVideos } from "@/lib/video";
 
 describe("halaman Video Pembelajaran", () => {
-  it("menampilkan status video kelompok sedang dalam proses pengerjaan saat daftar kosong", () => {
+  it("menampilkan seluruh video kelompok beserta tautan sumber asli", () => {
     render(<VideoContent />);
 
     expect(
       screen.getByRole("heading", { name: "Video Pembelajaran dari Kelompok" }),
     ).toBeInTheDocument();
-    expect(
-      screen.getByText("Video pembelajaran dari kelompok sedang dalam proses pengerjaan."),
-    ).toBeInTheDocument();
+    for (const video of groupVideos) {
+      expect(screen.getByText(video.title)).toBeInTheDocument();
+    }
+
+    const groupSourceLinks = screen
+      .getAllByRole("link", { name: /Tonton di sumber asli/i })
+      .slice(0, groupVideos.length);
+    expect(groupSourceLinks).toHaveLength(groupVideos.length);
+    groupSourceLinks.forEach((link, index) => {
+      expect(link).toHaveAttribute("href", groupVideos[index]?.watchUrl);
+    });
   });
 
   it("menampilkan seluruh video referensi eksternal beserta tautan sumber asli", () => {
@@ -21,7 +29,9 @@ describe("halaman Video Pembelajaran", () => {
     expect(screen.getByRole("heading", { name: "Video Referensi Eksternal" })).toBeInTheDocument();
     expect(screen.getByText(`Menampilkan ${referenceVideos.length} video`)).toBeInTheDocument();
 
-    const sourceLinks = screen.getAllByRole("link", { name: /Tonton di sumber asli/i });
+    const sourceLinks = screen
+      .getAllByRole("link", { name: /Tonton di sumber asli/i })
+      .slice(groupVideos.length);
     expect(sourceLinks).toHaveLength(referenceVideos.length);
 
     sourceLinks.forEach((link, index) => {

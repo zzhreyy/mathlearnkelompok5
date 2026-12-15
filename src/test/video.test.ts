@@ -10,12 +10,40 @@ import {
 } from "@/lib/video";
 
 describe("data dan helper Video Pembelajaran", () => {
-  it("menyiapkan daftar video kelompok kosong tanpa data palsu", () => {
+  it("menyiapkan empat video kelompok beserta kategori dan embed yang valid", () => {
     expect(Array.isArray(groupVideos)).toBe(true);
-    expect(groupVideos).toHaveLength(0);
+    expect(groupVideos).toHaveLength(4);
+
+    const ids = new Set(groupVideos.map((video) => video.id));
+    expect(ids.size).toBe(groupVideos.length);
+
+    for (const video of groupVideos) {
+      expect(video.title.trim().length).toBeGreaterThan(0);
+      expect(video.creator.trim().length).toBeGreaterThan(0);
+      expect(video.sourceType).toBe("kelompok");
+      expect(isSafeHttpsUrl(video.watchUrl)).toBe(true);
+      expect(isSafeHttpsUrl(video.embedUrl ?? "")).toBe(true);
+      expect(video.embedUrl).toBe(toYouTubeEmbedUrl(video.watchUrl));
+    }
+
+    expect(groupVideos.map((video) => video.watchUrl)).toEqual([
+      "https://youtu.be/xXGIAVnZHV0",
+      "https://youtu.be/dbwfAsBGwok",
+      "https://youtu.be/_BdQvXEEV7Y",
+      "https://youtu.be/QwXsFNdAltA",
+    ]);
+
+    expect(filterVideosByCategory(groupVideos, "permutasi").map((video) => video.id)).toEqual([
+      "kelompok-studi-kasus-permutasi",
+    ]);
+    expect(filterVideosByCategory(groupVideos, "kombinasi").map((video) => video.id)).toEqual([
+      "kelompok-studi-kasus-kombinasi",
+    ]);
+    expect(filterVideosByCategory(groupVideos, "konsep-dasar")).toHaveLength(2);
   });
 
   it("memiliki video referensi eksternal yang valid dan mencakup seluruh kategori", () => {
+    expect(referenceVideos).toHaveLength(6);
     expect(referenceVideos.length).toBeGreaterThanOrEqual(3);
 
     const ids = new Set(referenceVideos.map((video) => video.id));

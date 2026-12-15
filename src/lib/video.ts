@@ -20,13 +20,15 @@ export const videoCategoryLabels: Record<VideoCategory, string> = {
   kombinasi: "Kombinasi",
 };
 
-export const videoFilterOptions: readonly { readonly value: VideoFilter; readonly label: string }[] =
-  [
-    { value: "all", label: "Semua" },
-    { value: "konsep-dasar", label: "Konsep Dasar" },
-    { value: "permutasi", label: "Permutasi" },
-    { value: "kombinasi", label: "Kombinasi" },
-  ];
+export const videoFilterOptions: readonly {
+  readonly value: VideoFilter;
+  readonly label: string;
+}[] = [
+  { value: "all", label: "Semua" },
+  { value: "konsep-dasar", label: "Konsep Dasar" },
+  { value: "permutasi", label: "Permutasi" },
+  { value: "kombinasi", label: "Kombinasi" },
+];
 
 export function isSafeHttpsUrl(url: string): boolean {
   try {
@@ -71,7 +73,49 @@ export function toYouTubeEmbedUrl(watchUrl: string): string | undefined {
  * Daftar video pembelajaran yang dibuat oleh kelompok.
  * Tambahkan objek `VideoItem` baru di array ini setelah video kelompok selesai diproduksi.
  */
-export const groupVideos: readonly VideoItem[] = [];
+export const groupVideos: readonly VideoItem[] = [
+  {
+    id: "kelompok-permutasi-kombinasi",
+    title: "Penjelasan Permutasi dan Kombinasi",
+    description: "Penjelasan konsep dasar permutasi dan kombinasi beserta perbedaan penggunaannya.",
+    category: "konsep-dasar",
+    sourceType: "kelompok",
+    creator: "Kelompok",
+    watchUrl: "https://youtu.be/xXGIAVnZHV0",
+    embedUrl: "https://www.youtube-nocookie.com/embed/xXGIAVnZHV0?rel=0",
+  },
+  {
+    id: "kelompok-studi-kasus-permutasi",
+    title: "Studi Kasus Permutasi",
+    description: "Pembahasan studi kasus penerapan permutasi dalam penyelesaian masalah.",
+    category: "permutasi",
+    sourceType: "kelompok",
+    creator: "Kelompok",
+    watchUrl: "https://youtu.be/dbwfAsBGwok",
+    embedUrl: "https://www.youtube-nocookie.com/embed/dbwfAsBGwok?rel=0",
+  },
+  {
+    id: "kelompok-studi-kasus-kombinasi",
+    title: "Studi Kasus Kombinasi",
+    description: "Pembahasan studi kasus penerapan kombinasi dalam penyelesaian masalah.",
+    category: "kombinasi",
+    sourceType: "kelompok",
+    creator: "Kelompok",
+    watchUrl: "https://youtu.be/_BdQvXEEV7Y",
+    embedUrl: "https://www.youtube-nocookie.com/embed/_BdQvXEEV7Y?rel=0",
+  },
+  {
+    id: "kelompok-rumus-cepat",
+    title: "Rumus dan Cara Cepat Permutasi dan Kombinasi",
+    description:
+      "Ringkasan rumus serta cara cepat untuk menyelesaikan soal permutasi dan kombinasi.",
+    category: "konsep-dasar",
+    sourceType: "kelompok",
+    creator: "Kelompok",
+    watchUrl: "https://youtu.be/QwXsFNdAltA",
+    embedUrl: "https://www.youtube-nocookie.com/embed/QwXsFNdAltA?rel=0",
+  },
+];
 
 export const referenceVideos: readonly VideoItem[] = [
   {
@@ -122,8 +166,7 @@ export const referenceVideos: readonly VideoItem[] = [
   {
     id: "ref-kombinasi-dewa-math",
     title: "KOMBINASI - Matematika Kelas 12",
-    description:
-      "Pembahasan rumus kombinasi dan contoh soal pemilihan tanpa memperhatikan urutan.",
+    description: "Pembahasan rumus kombinasi dan contoh soal pemilihan tanpa memperhatikan urutan.",
     category: "kombinasi",
     sourceType: "eksternal",
     creator: "dewa math",
@@ -133,8 +176,7 @@ export const referenceVideos: readonly VideoItem[] = [
   {
     id: "ref-kombinasi-imath",
     title: "Cara Menghitung Kombinasi Matematika Dengan Jitu dan Mudah",
-    description:
-      "Panduan langkah demi langkah menghitung nilai kombinasi dengan rumus C(n, r).",
+    description: "Panduan langkah demi langkah menghitung nilai kombinasi dengan rumus C(n, r).",
     category: "kombinasi",
     sourceType: "eksternal",
     creator: "I-Math Tutorial",
