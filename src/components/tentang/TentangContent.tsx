@@ -130,8 +130,7 @@ export function TentangContent() {
                   <span>
                     <strong className="text-foreground">Permutasi</strong>
                     <span className="text-muted-foreground">
-                      {" "}
-                      — susunan yang memperhatikan urutan.
+                      {": susunan yang memperhatikan urutan."}
                     </span>
                   </span>
                 </li>
@@ -143,8 +142,7 @@ export function TentangContent() {
                   <span>
                     <strong className="text-foreground">Kombinasi</strong>
                     <span className="text-muted-foreground">
-                      {" "}
-                      — pemilihan yang tidak memperhatikan urutan.
+                      {": pemilihan yang tidak memperhatikan urutan."}
                     </span>
                   </span>
                 </li>

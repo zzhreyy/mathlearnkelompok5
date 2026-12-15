@@ -15,17 +15,28 @@ export interface VideoItem {
 }
 
 export const videoCategoryLabels: Record<VideoCategory, string> = {
-  "konsep-dasar": "Konsep Dasar",
+  "konsep-dasar": "Dasar",
   permutasi: "Permutasi",
   kombinasi: "Kombinasi",
 };
+
+export function getVideoBadgeLabel(video: VideoItem): string {
+  if (video.id === "ref-konsep-retna" || video.id === "ref-permutasi-our-math-course") {
+    return "Kuliah";
+  }
+  if (video.id === "ref-konsep-billykur") return "Dasar";
+  if (video.id === "ref-permutasi-dewa-math") return "Permutasi";
+  if (video.id === "ref-kombinasi-dewa-math" || video.id === "ref-kombinasi-imath") {
+    return "Kombinasi";
+  }
+  return videoCategoryLabels[video.category];
+}
 
 export const videoFilterOptions: readonly {
   readonly value: VideoFilter;
   readonly label: string;
 }[] = [
   { value: "all", label: "Semua" },
-  { value: "konsep-dasar", label: "Konsep Dasar" },
   { value: "permutasi", label: "Permutasi" },
   { value: "kombinasi", label: "Kombinasi" },
 ];

@@ -5,12 +5,11 @@ import { isSafeHttpsUrl } from "@/lib/video";
 
 interface VideoEmbedProps {
   title: string;
-  creator: string;
   watchUrl: string;
   embedUrl?: string | undefined;
 }
 
-export function VideoEmbed({ title, creator, watchUrl, embedUrl }: VideoEmbedProps) {
+export function VideoEmbed({ title, watchUrl, embedUrl }: VideoEmbedProps) {
   const [isLoaded, setIsLoaded] = useState(false);
   const hasValidEmbed = embedUrl !== undefined && isSafeHttpsUrl(embedUrl);
 
@@ -27,9 +26,6 @@ export function VideoEmbed({ title, creator, watchUrl, embedUrl }: VideoEmbedPro
         />
       ) : (
         <div className="flex h-full w-full flex-col items-center justify-center gap-3 p-4 text-center">
-          <p className="font-mono text-xs uppercase tracking-wider text-muted-foreground">
-            {creator}
-          </p>
           {hasValidEmbed ? (
             <>
               <Button
@@ -39,11 +35,8 @@ export function VideoEmbed({ title, creator, watchUrl, embedUrl }: VideoEmbedPro
                 className="min-h-11 gap-2"
               >
                 <Play className="h-4 w-4" aria-hidden="true" />
-                Putar Video
+                Putar
               </Button>
-              <p className="text-xs text-muted-foreground">
-                Pemutar akan dimuat setelah tombol diklik.
-              </p>
             </>
           ) : (
             <Button asChild variant="outline" className="min-h-11 gap-2">

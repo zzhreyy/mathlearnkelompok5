@@ -15,7 +15,7 @@ export function HomeHero() {
             <span className="highlight">Hitung cara, pahami polanya.</span>
           </p>
           <p className="mt-5 max-w-xl text-lg text-muted-foreground">
-            Website belajar Permutasi dan Kombinasi untuk mahasiswa — lengkap dengan materi, contoh
+            Website belajar Permutasi dan Kombinasi untuk mahasiswa, lengkap dengan materi, contoh
             soal, kalkulator, kuis, dan video.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">

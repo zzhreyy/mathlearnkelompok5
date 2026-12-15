@@ -18,13 +18,9 @@ export function VideoContent() {
     <div className="container-page py-10 md:py-14">
       <div className="mx-auto max-w-5xl">
         <section aria-labelledby="judul-video-kelompok">
-          <p className="font-mono text-xs uppercase tracking-widest text-primary">Video Kelompok</p>
-          <h2 id="judul-video-kelompok" className="mt-2 font-display text-3xl font-semibold">
-            Video Pembelajaran dari Kelompok
+          <h2 id="judul-video-kelompok" className="font-display text-3xl font-semibold">
+            Video Kelompok
           </h2>
-          <p className="mt-3 max-w-2xl leading-relaxed text-muted-foreground">
-            Video penjelasan materi Permutasi dan Kombinasi yang disusun langsung oleh kelompok.
-          </p>
 
           {groupVideos.length === 0 ? (
             <div className="mt-6 rounded-lg border border-dashed bg-card p-6 md:p-8">
@@ -56,15 +52,11 @@ export function VideoContent() {
         </section>
 
         <section aria-labelledby="judul-video-referensi" className="mt-14 border-t pt-12">
-          <p className="font-mono text-xs uppercase tracking-widest text-primary">
-            Referensi Tambahan
-          </p>
-          <h2 id="judul-video-referensi" className="mt-2 font-display text-3xl font-semibold">
-            Video Referensi Eksternal
+          <h2 id="judul-video-referensi" className="font-display text-3xl font-semibold">
+            Referensi Eksternal
           </h2>
           <p className="mt-3 max-w-2xl leading-relaxed text-muted-foreground">
-            Pilihan video pembelajaran dari sumber eksternal yang relevan untuk memperdalam
-            pemahaman Permutasi dan Kombinasi.
+            Enam video referensi YouTube tentang Permutasi dan Kombinasi.
           </p>
 
           <div
@@ -88,10 +80,6 @@ export function VideoContent() {
               );
             })}
           </div>
-
-          <p className="mt-4 text-sm text-muted-foreground" aria-live="polite">
-            Menampilkan {filteredReferenceVideos.length} video
-          </p>
 
           {filteredReferenceVideos.length === 0 ? (
             <div className="mt-6 rounded-lg border border-dashed bg-card p-6 text-sm text-muted-foreground">

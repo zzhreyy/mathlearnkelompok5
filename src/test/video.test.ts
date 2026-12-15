@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   filterVideosByCategory,
   getYouTubeVideoId,
+  getVideoBadgeLabel,
   groupVideos,
   isSafeHttpsUrl,
   referenceVideos,
@@ -60,12 +61,22 @@ describe("data dan helper Video Pembelajaran", () => {
 
     const categories = new Set(referenceVideos.map((video) => video.category));
     expect(categories).toEqual(new Set(["konsep-dasar", "permutasi", "kombinasi"]));
+
+    expect(
+      Object.fromEntries(referenceVideos.map((video) => [video.id, getVideoBadgeLabel(video)])),
+    ).toEqual({
+      "ref-konsep-billykur": "Dasar",
+      "ref-konsep-retna": "Kuliah",
+      "ref-permutasi-dewa-math": "Permutasi",
+      "ref-permutasi-our-math-course": "Kuliah",
+      "ref-kombinasi-dewa-math": "Kombinasi",
+      "ref-kombinasi-imath": "Kombinasi",
+    });
   });
 
   it("menyediakan empat opsi filter video yang sesuai", () => {
     expect(videoFilterOptions.map((option) => option.label)).toEqual([
       "Semua",
-      "Konsep Dasar",
       "Permutasi",
       "Kombinasi",
     ]);

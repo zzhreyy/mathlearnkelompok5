@@ -10,9 +10,9 @@ const description =
 export const Route = createFileRoute("/kalkulator")({
   head: () => ({
     meta: [
-      { title: `${title} — Kombinatix` },
+      { title: `${title} | Kombinatix` },
       { name: "description", content: description },
-      { property: "og:title", content: `${title} — Kombinatix` },
+      { property: "og:title", content: `${title} | Kombinatix` },
       { property: "og:description", content: description },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },

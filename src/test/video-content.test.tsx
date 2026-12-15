@@ -7,15 +7,13 @@ describe("halaman Video Pembelajaran", () => {
   it("menampilkan seluruh video kelompok beserta tautan sumber asli", () => {
     render(<VideoContent />);
 
-    expect(
-      screen.getByRole("heading", { name: "Video Pembelajaran dari Kelompok" }),
-    ).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Video Kelompok" })).toBeInTheDocument();
     for (const video of groupVideos) {
       expect(screen.getByText(video.title)).toBeInTheDocument();
     }
 
     const groupSourceLinks = screen
-      .getAllByRole("link", { name: /Tonton di sumber asli/i })
+      .getAllByRole("link", { name: /Tonton di YouTube/i })
       .slice(0, groupVideos.length);
     expect(groupSourceLinks).toHaveLength(groupVideos.length);
     groupSourceLinks.forEach((link, index) => {
@@ -26,11 +24,13 @@ describe("halaman Video Pembelajaran", () => {
   it("menampilkan seluruh video referensi eksternal beserta tautan sumber asli", () => {
     render(<VideoContent />);
 
-    expect(screen.getByRole("heading", { name: "Video Referensi Eksternal" })).toBeInTheDocument();
-    expect(screen.getByText(`Menampilkan ${referenceVideos.length} video`)).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Referensi Eksternal" })).toBeInTheDocument();
+    expect(
+      screen.getByText("Enam video referensi YouTube tentang Permutasi dan Kombinasi."),
+    ).toBeInTheDocument();
 
     const sourceLinks = screen
-      .getAllByRole("link", { name: /Tonton di sumber asli/i })
+      .getAllByRole("link", { name: /Tonton di YouTube/i })
       .slice(groupVideos.length);
     expect(sourceLinks).toHaveLength(referenceVideos.length);
 
@@ -48,21 +48,15 @@ describe("halaman Video Pembelajaran", () => {
     fireEvent.click(permutasiButton);
 
     expect(permutasiButton).toHaveAttribute("aria-pressed", "true");
-    const expectedPermutasi = referenceVideos.filter((v) => v.category === "permutasi");
-    expect(screen.getByText(`Menampilkan ${expectedPermutasi.length} video`)).toBeInTheDocument();
 
     const kombinasiButton = screen.getByRole("button", { name: "Kombinasi" });
     fireEvent.click(kombinasiButton);
     expect(kombinasiButton).toHaveAttribute("aria-pressed", "true");
     expect(permutasiButton).toHaveAttribute("aria-pressed", "false");
 
-    const konsepButton = screen.getByRole("button", { name: "Konsep Dasar" });
-    fireEvent.click(konsepButton);
-    expect(konsepButton).toHaveAttribute("aria-pressed", "true");
-
     const allButton = screen.getByRole("button", { name: "Semua" });
     fireEvent.click(allButton);
-    expect(screen.getByText(`Menampilkan ${referenceVideos.length} video`)).toBeInTheDocument();
+    expect(allButton).toHaveAttribute("aria-pressed", "true");
   });
 
   it("menerapkan click-to-load sehingga iframe hanya dimuat setelah diklik", () => {

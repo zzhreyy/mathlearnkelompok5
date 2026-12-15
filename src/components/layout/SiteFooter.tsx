@@ -8,7 +8,7 @@ export function SiteFooter() {
         <div>
           <p className="font-display text-lg font-semibold">Kombinatix</p>
           <p className="mt-2 max-w-sm text-sm text-muted-foreground">
-            Media belajar Matematika Diskrit untuk mahasiswa, berfokus pada Permutasi dan Kombinasi.
+            Media belajar Permutasi dan Kombinasi untuk mata kuliah Matematika Diskrit.
           </p>
         </div>
         <nav className="grid grid-cols-2 gap-2 text-sm sm:grid-cols-3" aria-label="Tautan cepat">
@@ -21,7 +21,7 @@ export function SiteFooter() {
       </div>
       <div className="border-t">
         <p className="container-page py-4 text-xs text-muted-foreground">
-          © {new Date().getFullYear()} Kelompok Kombinatix — Matematika Diskrit
+          © 2026 Kelompok Kombinatix | Matematika Diskrit
         </p>
       </div>
     </footer>
